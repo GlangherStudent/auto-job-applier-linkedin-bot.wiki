@@ -1,61 +1,56 @@
-Conținut pentru pagina „Home” din Wiki
+## Auto Job Applier for LinkedIn – Wiki (EN)
 
-Poți copia tot textul de mai jos ca pagină principală de Wiki în GitHub (ex: `Home`):
-
-```markdown
-Auto Job Applier for LinkedIn – Wiki
-
-Acest Wiki explică, pas cu pas, cum să instalezi, configurezi și folosești botul care aplică automat la joburi **LinkedIn Easy Apply**, folosind datele și preferințele tale.
+This Wiki explains, step by step, how to install, configure, and use the bot that automatically applies to **LinkedIn Easy Apply** jobs using your preferences and data.
 
 ---
 
-1. Ce face acest bot
+## 1. What this bot does
 
-Botul:
+The bot:
 
-- caută joburi pe LinkedIn după cuvinte cheie și locații alese de tine;
-- filtrează joburile după nivel de experiență, tip (full-time, part-time etc.) și alte criterii;
-- deschide formularele **Easy Apply** și le completează automat:
-  - cu datele tale personale,
-  - cu răspunsuri predefinite la întrebări frecvente,
-  - cu răspunsuri inteligente generate de modele AI (LLM) când nu există un răspuns predefinit;
-- ține evidența joburilor la care a aplicat și a celor la care a eșuat, în fișiere CSV;
-- îți oferă o interfață web simplă (Flask) în care poți vedea și filtra joburile la care ai aplicat.
+- searches LinkedIn jobs using your chosen keywords and locations;
+- filters jobs by experience level, job type (full-time, part-time, etc.), and other criteria;
+- opens **Easy Apply** forms and fills them automatically:
+  - using your personal details,
+  - using predefined answers to common questions,
+  - using AI-generated (LLM) answers when no predefined match exists;
+- keeps track of successful and failed applications in CSV files;
+- offers a simple local web interface (Flask) where you can view and filter your application history.
 
-Botul este gândit să ruleze **local**, pe calculatorul tău, folosind contul tău de LinkedIn.
-
----
-
-2. Cerințe minime
-
-- **Sistem de operare**: Windows 10/11 (funcționează și pe Linux/Mac, dar pașii pot diferi ușor)
-- **Python**: versiunea 3.10+ (ideal 3.11)
-- **Google Chrome** instalat
-- Un cont de **LinkedIn** activ
-- (Opțional) Chei / token-uri pentru furnizorii de LLM (OpenAI, etc.), dacă vrei răspunsuri generate automat
+The bot is designed to run **locally**, on your computer, using your own LinkedIn account.
 
 ---
 
-3. Descărcarea și instalarea
+## 2. Minimum requirements
 
-3.1. Clonare repo
+- **OS**: Windows 10/11 (Linux/Mac can work, but steps may differ slightly)
+- **Python**: 3.10+ (ideally 3.11)
+- **Google Chrome** installed
+- An active **LinkedIn** account
+- (Optional) API keys/tokens for LLM providers (OpenAI, etc.) if you want auto-generated answers
 
-Deschide un terminal (PowerShell / CMD) și rulează:
+---
+
+## 3. Download and install
+
+### 3.1. Clone the repository
+
+Open a terminal (PowerShell / CMD) and run:
 
 ```bash
 git clone https://github.com/GlangherStudent/auto-job-applier-linkedin-bot.git
 cd auto-job-applier-linkedin-bot
 ```
 
-3.2. Creare și activare mediu virtual
+### 3.2. Create and activate a virtual environment
 
 ```bash
 python -m venv venv
-venv\Scripts\activate      # pe Windows
-# sau: source venv/bin/activate  # pe Linux/Mac
+venv\Scripts\activate      # Windows
+# or: source venv/bin/activate  # Linux/Mac
 ```
 
-3.3. Instalarea dependențelor
+### 3.3. Install dependencies
 
 ```bash
 pip install --upgrade pip
@@ -64,209 +59,211 @@ pip install -r requirements.txt
 
 ---
 
-4. Structura proiectului (pe scurt)
+## 4. Project structure (quick overview)
 
-- `app.py` – aplicația web (Flask UI) pentru vizualizarea joburilor aplicate.
-- `runAiBot.py` – scriptul principal care pornește botul de aplicare.
+- `app.py` – the web app (Flask UI) for viewing applied jobs.
+- `runAiBot.py` – the main script that runs the auto-apply bot.
 - `config/`
-  - `personals.py` – datele tale personale (nume, telefon, email, oraș etc.).
-  - `search.py` – cuvinte cheie, locații și filtre pentru căutarea joburilor.
-  - `questions.py` – întrebări/răspunsuri predefinite pentru formulare.
-  - `settings.py` – setări generale (limite zilnice, timpi de pauză, etc.).
-  - `constants.py`, `secrets.py` (dacă există) – constante și eventuale secrete locale.
-- `modules/` – logica internă: Selenium, AI, selectare CV, fișiere CSV, anti-detectare etc.
+  - `personals.py` – your personal details (name, phone, email, city, etc.).
+  - `search.py` – keywords, locations, and filters for job searching.
+  - `questions.py` – predefined questions/answers used in application forms.
+  - `settings.py` – general settings (daily limits, break timings, etc.).
+  - `constants.py`, `secrets.py` (if present) – constants and any local-only secrets.
+- `modules/` – internal logic: Selenium, AI, CV selection, CSV handling, anti-detection, etc.
 - `templates/`
-  - `index.html` – interfața web pentru istoricul aplicațiilor.
-- `docs/` – documentație mai detaliată (overview, setup, usage, arhitectură).
+  - `index.html` – the web UI for application history.
+- `docs/` – deeper documentation (overview, setup, usage, architecture).
 
 ---
 
-5. Configurarea inițială
+## 5. Initial configuration
 
-5.1. Configurarea datelor personale (`config/personals.py`)
+### 5.1. Personal data (`config/personals.py`)
 
-În acest fișier setezi:
+In this file you set:
 
-- numele complet;
-- email-ul de contact;
-- numărul de telefon;
-- orașul / locația;
-- link către profilul tău de LinkedIn;
-- alte câteva câmpuri folosite des în formulare.
+- full name;
+- contact email;
+- phone number;
+- city / location;
+- your LinkedIn profile link;
+- other common fields used in forms.
 
-**Recomandare:** folosește date reale și actualizate, pentru că botul le va copia în formulare.
+**Recommendation:** use real, up-to-date data, because the bot will paste it into application forms.
 
-5.2. Configurarea căutării de joburi (`config/search.py`)
+### 5.2. Job search configuration (`config/search.py`)
 
-Aici setezi:
+Here you set:
 
-- lista de `search_terms` (ex: „Python Developer”, „Data Analyst”);
-- `search_location` (ex: „Romania”, „Germany (Remote)”);
-- filtre de experiență (junior / mid / senior);
-- filtre de tip job (full-time, part-time, remote, hybrid etc.);
-- liste de cuvinte / companii de **exclus** (joburi la care nu vrei să aplice).
+- `search_terms` list (e.g., “Python Developer”, “Data Analyst”);
+- `search_location` (e.g., “Romania”, “Germany (Remote)”);
+- experience filters (junior / mid / senior);
+- job type filters (full-time, part-time, remote, hybrid, etc.);
+- exclude lists for keywords/companies/roles you don’t want.
 
-Botul va folosi aceste setări pentru a filtra rezultatele de pe LinkedIn.
+The bot uses these settings to filter LinkedIn results.
 
-5.3. Întrebări și răspunsuri predefinite (`config/questions.py`)
+### 5.3. Predefined Q&A (`config/questions.py`)
 
-Aici introduci întrebările des întâlnite în formularele Easy Apply și răspunsurile tale standard, de exemplu:
+Add common Easy Apply questions and your standard answers, for example:
 
-- „What is your salary expectation?” – răspunsul tău preferat;
-- „How many years of experience do you have in X?” – răspuns numeric;
-- întrebări tip „Yes/No”.
+- “What is your salary expectation?” – your preferred answer;
+- “How many years of experience do you have in X?” – numeric answer;
+- Yes/No questions.
 
-Când botul recunoaște o întrebare, va folosi automat răspunsul tău.
+When the bot recognizes a question, it uses your predefined answer automatically.
 
-Dacă nu găsește o potrivire suficient de bună, poate apela la un **LLM** (model AI) pentru a genera un răspuns, în funcție de setările tale.
+If it cannot find a good match, it can fall back to an **LLM** (AI model) to generate an answer, depending on your settings.
 
-5.4. Setări generale (`config/settings.py`)
+### 5.4. General settings (`config/settings.py`)
 
-Exemple de setări:
+Examples:
 
-- câte aplicații maxime pe zi;
-- pauze și timpi de „citire” între acțiuni (pentru a nu părea robot);
-- limba interfeței, logare, comportament UI;
-- modul în care sunt alese CV-urile deja încărcate în LinkedIn.
+- maximum applications per day;
+- breaks and “reading time” delays between actions (to look more human);
+- logging and UI behavior;
+- how it selects resumes that are already uploaded to LinkedIn.
 
 ---
 
-6. Cum pornești botul de aplicare
+## 6. How to start the apply bot
 
-6.1. Activarea mediului virtual
+### 6.1. Activate the virtual environment
 
-Dacă nu este deja activ:
+If not already active:
 
 ```bash
 cd auto-job-applier-linkedin-bot
 venv\Scripts\activate
 ```
 
-6.2. Pornirea botului
+### 6.2. Run the bot
 
 ```bash
 python runAiBot.py
 ```
 
-Ce se întâmplă:
+What happens:
 
-- se deschide Chrome și se navighează pe LinkedIn;
-- dacă nu ești autentificat, loghează-te manual;
-- botul începe să caute joburi și să aplice, conform setărilor;
-- progresul și eventualele erori sunt afișate în terminal.
+- Chrome opens and navigates to LinkedIn;
+- if you’re not logged in, log in manually;
+- the bot starts searching and applying based on your settings;
+- progress and errors are shown in the terminal.
 
 ---
 
-7. Interfața web (Flask UI) pentru istoricul aplicațiilor
+## 7. Web interface (Flask UI) for application history
 
-7.1. Pornirea UI-ului
+### 7.1. Start the UI
 
-Într-un terminal cu mediul virtual activ:
+In a terminal with the virtual environment activated:
 
 ```bash
 python app.py
 ```
 
-Apoi deschizi în browser:
+Then open in your browser:
 
 ```text
 http://localhost:5000
 ```
 
-7.2. Ce poți face în UI
+### 7.2. What you can do in the UI
 
-- vezi lista joburilor la care s-a aplicat (din fișierele CSV);
-- filtrezi și sortezi după:
-  - titlu job,
-  - companie,
-  - dată aplicare,
-  - status (aplicat, eșuat etc.);
-- poți marca manual anumite joburi sau poți deschide anunțul în tab nou.
+- view the list of applied jobs (from CSV files);
+- filter and sort by:
+  - job title,
+  - company,
+  - application date,
+  - status (applied, failed, etc.);
+- manually flag items or open job links in a new tab.
 
-UI-ul este doar local, nu expune nimic public.
+This UI is local-only; it does not expose anything publicly.
 
 ---
 
-8. Fișierele CSV și istoricul aplicațiilor
+## 8. CSV files and application history
 
-Botul salvează aplicațiile în fișiere CSV (de exemplu în directoare gen `all_excels/`):
+The bot stores applications in CSV files (e.g., in folders like `all_excels/`):
 
-- fiecare rând reprezintă o aplicație;
-- coloane tipice:
-  - titlul jobului,
-  - numele companiei,
-  - link către job,
-  - data aplicării,
+- each row is one application attempt;
+- typical columns include:
+  - job title,
+  - company name,
+  - job link,
+  - date applied,
   - status (success / fail / skipped),
-  - motivul eșecului (dacă e disponibil).
+  - failure reason (if available).
 
-Le poți deschide cu Excel, Google Sheets sau alt editor de tabele.
-
----
-
-9. Siguranță, limitări și bune practici
-
-- Folosește botul **numai pe contul tău** de LinkedIn.
-- Respectă limitele de utilizare LinkedIn – nu crește prea mult numărul de aplicații/zi.
-- Păstrează timpii de pauză (anti-detectare) activați pentru a imita comportamentul uman.
-- Nu distribui fișierele `config/personals.py`, `secrets.py` sau cheile de API.
-- Botul nu promite rezultate de angajare – doar te ajută să aplici mai repede.
+You can open these files with Excel, Google Sheets, or any spreadsheet editor.
 
 ---
 
-10. Erori frecvente și soluții
+## 9. Safety, limitations, and best practices
 
-Browserul nu pornește / Selenium dă eroare
+- Use the bot **only on your own LinkedIn account**.
+- Respect LinkedIn usage limits — don’t set extremely high applications/day.
+- Keep anti-detection delays enabled to mimic human behavior.
+- Do not share `config/personals.py`, `secrets.py`, or any API keys.
+- The bot doesn’t guarantee job offers — it only helps you apply faster.
 
-- verifică să ai **Google Chrome** actualizat;
-- verifică dacă dependențele sunt instalate corect:
+---
+
+## 10. Common issues and fixes
+
+### Browser won’t start / Selenium error
+
+- make sure **Google Chrome** is updated;
+- ensure dependencies are installed:
   - `pip install -r requirements.txt`.
 
-Botul se blochează în timpul aplicării
+### Bot gets stuck during applying
 
-- pagina LinkedIn s-a schimbat (update UI);
-- conexiune internet instabilă;
-- ferestre pop-up / dialoguri suplimentare.
+Possible causes:
 
-În aceste cazuri:
+- LinkedIn UI changes;
+- unstable internet connection;
+- extra popups / dialogs.
 
-1. oprește botul din terminal (Ctrl + C),
-2. re-pornește `runAiBot.py`,
-3. verifică logurile și CSV-urile pentru a vedea unde s-a oprit.
+In these cases:
 
-Răspunsurile AI nu apar
+1. stop the bot in the terminal (Ctrl + C),
+2. restart `runAiBot.py`,
+3. check logs and CSVs to see where it stopped.
 
-- verifică dacă ai setat corect cheile / providerul de LLM în fișierele de config;
-- verifică dacă nu ai dezactivat fallback-ul LLM în `settings.py`.
+### AI answers don’t show up
 
----
-
-11. Întrebări frecvente (FAQ)
-
-**Î: Pot folosi botul pe mai multe conturi de LinkedIn?**  
-R: Tehnic, da, dar se recomandă **un singur cont personal**, pentru a reduce riscul de blocare.
-
-**Î: Botul poate încărca automat CV-uri noi pe LinkedIn?**  
-R: Nu. Botul doar **selectează** dintre CV-urile deja urcate în profilul tău.
-
-**Î: Pot rula botul pe server / în cloud?**  
-R: Tehnic este posibil, dar proiectul este gândit pentru rulare locală, pe calculatorul tău.
+- verify you correctly set LLM provider keys/config;
+- verify LLM fallback is enabled in `settings.py`.
 
 ---
 
-12. Contribuții și raportare probleme
+## 11. Frequently Asked Questions (FAQ)
 
-- Pentru bug-uri sau sugestii: folosește secțiunea **Issues** din GitHub:
+**Q: Can I use the bot on multiple LinkedIn accounts?**  
+A: Technically yes, but it’s recommended to use **one personal account** to reduce risk.
+
+**Q: Can the bot upload new resumes to LinkedIn automatically?**  
+A: No. The bot only **selects** among resumes you already uploaded to LinkedIn.
+
+**Q: Can I run the bot on a server / in the cloud?**  
+A: It’s possible, but the project is intended to run locally on your machine.
+
+---
+
+## 12. Contributing and reporting issues
+
+- For bugs or suggestions, use GitHub **Issues**:
   - `https://github.com/GlangherStudent/auto-job-applier-linkedin-bot/issues`
-- Dacă vrei să contribui:
-  - fă un fork,
-  - creează un branch,
-  - trimite un Pull Request cu descriere clară a modificărilor.
+- If you want to contribute:
+  - fork the repo,
+  - create a branch,
+  - open a Pull Request with a clear description.
 
 ---
 
-13. Licență
+## 13. License
 
-Proiectul este licențiat sub **GNU Affero General Public License v3 (AGPLv3)**.  
-Vezi fișierul `LICENSE` din repository pentru detalii complete.
-```
+This project is licensed under the **GNU Affero General Public License v3 (AGPLv3)**.  
+See the `LICENSE` file in the repository for full details.
+
