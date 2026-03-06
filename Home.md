@@ -1,15 +1,15 @@
-### Conținut pentru pagina „Home” din Wiki
+Conținut pentru pagina „Home” din Wiki
 
 Poți copia tot textul de mai jos ca pagină principală de Wiki în GitHub (ex: `Home`):
 
 ```markdown
-## Auto Job Applier for LinkedIn – Wiki
+Auto Job Applier for LinkedIn – Wiki
 
 Acest Wiki explică, pas cu pas, cum să instalezi, configurezi și folosești botul care aplică automat la joburi **LinkedIn Easy Apply**, folosind datele și preferințele tale.
 
 ---
 
-## 1. Ce face acest bot
+1. Ce face acest bot
 
 Botul:
 
@@ -26,7 +26,7 @@ Botul este gândit să ruleze **local**, pe calculatorul tău, folosind contul t
 
 ---
 
-## 2. Cerințe minime
+2. Cerințe minime
 
 - **Sistem de operare**: Windows 10/11 (funcționează și pe Linux/Mac, dar pașii pot diferi ușor)
 - **Python**: versiunea 3.10+ (ideal 3.11)
@@ -36,9 +36,9 @@ Botul este gândit să ruleze **local**, pe calculatorul tău, folosind contul t
 
 ---
 
-## 3. Descărcarea și instalarea
+3. Descărcarea și instalarea
 
-### 3.1. Clonare repo
+3.1. Clonare repo
 
 Deschide un terminal (PowerShell / CMD) și rulează:
 
@@ -47,7 +47,7 @@ git clone https://github.com/GlangherStudent/auto-job-applier-linkedin-bot.git
 cd auto-job-applier-linkedin-bot
 ```
 
-### 3.2. Creare și activare mediu virtual
+3.2. Creare și activare mediu virtual
 
 ```bash
 python -m venv venv
@@ -55,7 +55,7 @@ venv\Scripts\activate      # pe Windows
 # sau: source venv/bin/activate  # pe Linux/Mac
 ```
 
-### 3.3. Instalarea dependențelor
+3.3. Instalarea dependențelor
 
 ```bash
 pip install --upgrade pip
@@ -64,7 +64,7 @@ pip install -r requirements.txt
 
 ---
 
-## 4. Structura proiectului (pe scurt)
+4. Structura proiectului (pe scurt)
 
 - `app.py` – aplicația web (Flask UI) pentru vizualizarea joburilor aplicate.
 - `runAiBot.py` – scriptul principal care pornește botul de aplicare.
@@ -81,9 +81,9 @@ pip install -r requirements.txt
 
 ---
 
-## 5. Configurarea inițială
+5. Configurarea inițială
 
-### 5.1. Configurarea datelor personale (`config/personals.py`)
+5.1. Configurarea datelor personale (`config/personals.py`)
 
 În acest fișier setezi:
 
@@ -96,7 +96,7 @@ pip install -r requirements.txt
 
 **Recomandare:** folosește date reale și actualizate, pentru că botul le va copia în formulare.
 
-### 5.2. Configurarea căutării de joburi (`config/search.py`)
+5.2. Configurarea căutării de joburi (`config/search.py`)
 
 Aici setezi:
 
@@ -108,7 +108,7 @@ Aici setezi:
 
 Botul va folosi aceste setări pentru a filtra rezultatele de pe LinkedIn.
 
-### 5.3. Întrebări și răspunsuri predefinite (`config/questions.py`)
+5.3. Întrebări și răspunsuri predefinite (`config/questions.py`)
 
 Aici introduci întrebările des întâlnite în formularele Easy Apply și răspunsurile tale standard, de exemplu:
 
@@ -120,7 +120,7 @@ Când botul recunoaște o întrebare, va folosi automat răspunsul tău.
 
 Dacă nu găsește o potrivire suficient de bună, poate apela la un **LLM** (model AI) pentru a genera un răspuns, în funcție de setările tale.
 
-### 5.4. Setări generale (`config/settings.py`)
+5.4. Setări generale (`config/settings.py`)
 
 Exemple de setări:
 
@@ -131,9 +131,9 @@ Exemple de setări:
 
 ---
 
-## 6. Cum pornești botul de aplicare
+6. Cum pornești botul de aplicare
 
-### 6.1. Activarea mediului virtual
+6.1. Activarea mediului virtual
 
 Dacă nu este deja activ:
 
@@ -142,7 +142,7 @@ cd auto-job-applier-linkedin-bot
 venv\Scripts\activate
 ```
 
-### 6.2. Pornirea botului
+6.2. Pornirea botului
 
 ```bash
 python runAiBot.py
@@ -157,9 +157,9 @@ Ce se întâmplă:
 
 ---
 
-## 7. Interfața web (Flask UI) pentru istoricul aplicațiilor
+7. Interfața web (Flask UI) pentru istoricul aplicațiilor
 
-### 7.1. Pornirea UI-ului
+7.1. Pornirea UI-ului
 
 Într-un terminal cu mediul virtual activ:
 
@@ -173,7 +173,7 @@ Apoi deschizi în browser:
 http://localhost:5000
 ```
 
-### 7.2. Ce poți face în UI
+7.2. Ce poți face în UI
 
 - vezi lista joburilor la care s-a aplicat (din fișierele CSV);
 - filtrezi și sortezi după:
@@ -187,7 +187,7 @@ UI-ul este doar local, nu expune nimic public.
 
 ---
 
-## 8. Fișierele CSV și istoricul aplicațiilor
+8. Fișierele CSV și istoricul aplicațiilor
 
 Botul salvează aplicațiile în fișiere CSV (de exemplu în directoare gen `all_excels/`):
 
@@ -204,7 +204,7 @@ Le poți deschide cu Excel, Google Sheets sau alt editor de tabele.
 
 ---
 
-## 9. Siguranță, limitări și bune practici
+9. Siguranță, limitări și bune practici
 
 - Folosește botul **numai pe contul tău** de LinkedIn.
 - Respectă limitele de utilizare LinkedIn – nu crește prea mult numărul de aplicații/zi.
@@ -214,15 +214,15 @@ Le poți deschide cu Excel, Google Sheets sau alt editor de tabele.
 
 ---
 
-## 10. Erori frecvente și soluții
+10. Erori frecvente și soluții
 
-### Browserul nu pornește / Selenium dă eroare
+Browserul nu pornește / Selenium dă eroare
 
 - verifică să ai **Google Chrome** actualizat;
 - verifică dacă dependențele sunt instalate corect:
   - `pip install -r requirements.txt`.
 
-### Botul se blochează în timpul aplicării
+Botul se blochează în timpul aplicării
 
 - pagina LinkedIn s-a schimbat (update UI);
 - conexiune internet instabilă;
@@ -234,14 +234,14 @@ Le poți deschide cu Excel, Google Sheets sau alt editor de tabele.
 2. re-pornește `runAiBot.py`,
 3. verifică logurile și CSV-urile pentru a vedea unde s-a oprit.
 
-### Răspunsurile AI nu apar
+Răspunsurile AI nu apar
 
 - verifică dacă ai setat corect cheile / providerul de LLM în fișierele de config;
 - verifică dacă nu ai dezactivat fallback-ul LLM în `settings.py`.
 
 ---
 
-## 11. Întrebări frecvente (FAQ)
+11. Întrebări frecvente (FAQ)
 
 **Î: Pot folosi botul pe mai multe conturi de LinkedIn?**  
 R: Tehnic, da, dar se recomandă **un singur cont personal**, pentru a reduce riscul de blocare.
@@ -254,7 +254,7 @@ R: Tehnic este posibil, dar proiectul este gândit pentru rulare locală, pe cal
 
 ---
 
-## 12. Contribuții și raportare probleme
+12. Contribuții și raportare probleme
 
 - Pentru bug-uri sau sugestii: folosește secțiunea **Issues** din GitHub:
   - `https://github.com/GlangherStudent/auto-job-applier-linkedin-bot/issues`
@@ -265,7 +265,7 @@ R: Tehnic este posibil, dar proiectul este gândit pentru rulare locală, pe cal
 
 ---
 
-## 13. Licență
+13. Licență
 
 Proiectul este licențiat sub **GNU Affero General Public License v3 (AGPLv3)**.  
 Vezi fișierul `LICENSE` din repository pentru detalii complete.
